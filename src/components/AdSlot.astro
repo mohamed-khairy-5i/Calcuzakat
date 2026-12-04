@@ -20,6 +20,7 @@ const { adsenseClient, enableAds } = ANALYTICS;
 // avoids AdSense "availableWidth=0 / no slot" console errors.
 const live = enableAds && adsenseClient.length > 0 && slot.length > 0;
 ---
+{enableAds && (
 <aside class={`ad-slot my-8 ${cls}`} aria-label={label}>
   {live ? (
     <ins
@@ -41,3 +42,4 @@ const live = enableAds && adsenseClient.length > 0 && slot.length > 0;
     </div>
   )}
 </aside>
+)}

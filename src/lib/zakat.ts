@@ -7,8 +7,8 @@
 export const RATE = 0.025;
 export const GOLD_NISAB_G = 85;
 export const SILVER_NISAB_G = 595;
-export const CROP_NISAB_KG = 653;
-export const FITR_PER_PERSON_USD = 8;
+export const CROP_NISAB_KG = 612; // وفق دار الإفتاء المصرية
+export const FITR_PER_PERSON_EGP = 35; // إعلان دار الإفتاء المصرية لعام 2026
 
 export interface Currency {
   rate: number; // units per 1 USD
@@ -125,7 +125,10 @@ export function zakatTreasure(valueLocal: number, cur: string): number {
 }
 
 export function zakatFitr(persons: number): number {
-  return Math.max(0, Math.round(persons)) * FITR_PER_PERSON_USD;
+  // القيمة بالجنيه المصري (35 ج.م للفرد) ثم تُحوَّل للدولار كوحدة أساس،
+  // لأن باقي الحسابات تُخزَّن بالدولار وتُعرض بالعملة المختارة.
+  const egpRate = CURRENCIES.EGP?.rate ?? 49;
+  return (Math.max(0, Math.round(persons)) * FITR_PER_PERSON_EGP) / egpRate;
 }
 
 export type LivestockType = "sheep" | "cattle" | "camel";

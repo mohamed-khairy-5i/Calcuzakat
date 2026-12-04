@@ -84,7 +84,7 @@ describe("zakatCrops", () => {
     const r = zakatCrops(1000, 5, "mixed", "USD");
     expect(r.rate).toBe(0.075);
   });
-  it("below crop nisab (653kg) → 0 usd", () => {
+  it("below crop nisab (612kg) → 0 usd", () => {
     expect(zakatCrops(500, 5, "rain", "USD").usd).toBe(0);
   });
 });
@@ -97,7 +97,7 @@ describe("zakatTreasure", () => {
 
 describe("zakatFitr", () => {
   it("multiplies persons by per-person amount", () => {
-    expect(zakatFitr(4)).toBe(4 * 8);
+    expect(zakatFitr(4)).toBeCloseTo((4 * 35) / 49, 5);
   });
   it("never negative", () => {
     expect(zakatFitr(-3)).toBe(0);

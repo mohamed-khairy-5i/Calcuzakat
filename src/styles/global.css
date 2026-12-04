@@ -36,6 +36,10 @@
   h1, h2, h3, h4 {
     @apply font-extrabold tracking-tight text-slate-900 dark:text-white;
   }
+  /* Headings inside a dark/coloured block stay white regardless of the base heading colour */
+  .text-white h1, .text-white h2, .text-white h3, .text-white h4 {
+    color: #fff;
+  }
   /* Custom scrollbar */
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   ::-webkit-scrollbar-thumb { @apply rounded-full bg-brand-600/50; }

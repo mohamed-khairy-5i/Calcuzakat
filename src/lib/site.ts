@@ -27,7 +27,7 @@ export const SITE = {
 export const ANALYTICS = {
   ga4Id: "" as string, // ضع هنا معرّف Google Analytics 4 لاحقاً: "G-XXXXXXXXXX"
   adsenseClient: "ca-pub-7246907159112211" as string, // معرّف AdSense
-  enableAds: true, // الإعلانات مُفعّلة
+  enableAds: false, // الإعلانات متوقفة مؤقتًا حتى تبني المواقع زيارات كافية
 } as const;
 
 export const NAV = [
